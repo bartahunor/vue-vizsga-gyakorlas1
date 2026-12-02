@@ -1,0 +1,83 @@
+/*---------------------------------------------------------------*/
+Swagger hogy lássuk az apik struktúráját:
+http://localhost:5000/docs/index.html
+
+A mintában már benne van és csak a GitHubról kell húzni a repóval:
+-bootstrap install, import
+-router intall, import
+
+/*---------------------------------------------------------------*/
+
+
+
+
+
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS H:\webprog\vue> cd .\vue_gyak\
+PS H:\webprog\vue\vue_gyak> npm create vue@latest
+npm : File C:\Program Files\nodejs\npm.ps1 cannot be loaded because running scripts is disabled on this system. For mor
+e information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:1
++ npm create vue@latest
++ ~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+PS H:\webprog\vue\vue_gyak> Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+PS H:\webprog\vue\vue_gyak> npm create vue@latest
+
+> npx
+> create-vue
+
+┌  Vue.js - The Progressive JavaScript Framework
+│
+◇  Project name (target directory):
+│  barta_hunor_frontend
+│
+◇  Use TypeScript?
+│  No
+│
+◇  Select features to include in your project: (↑/↓ to navigate, space to select, a to toggle all, enter to
+│  confirm)
+│  none
+│
+◇  Select experimental features to include in your project: (↑/↓ to navigate, space to select, a to toggle
+│  all, enter to confirm)
+│  none
+│
+◇  Skip all example code and start with a blank Vue project?
+│  No
+
+Scaffolding project in H:\webprog\vue\vue_gyak\barta_hunor_frontend...
+│
+└  Done. Now run:
+
+   cd barta_hunor_frontend
+   npm install
+   npm run dev
+
+| Optional: Initialize Git in your project directory with:
+
+   git init && git add -A && git commit -m "initial commit"
+
+npm notice
+npm notice New major version of npm available! 11.16.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+PS H:\webprog\vue\vue_gyak> cd .\barta_hunor_frontend\
+PS H:\webprog\vue\vue_gyak\barta_hunor_frontend> npm i
+
+added 121 packages, and audited 122 packages in 34s
+
+34 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+PS H:\webprog\vue\vue_gyak\barta_hunor_frontend> code .
+PS H:\webprog\vue\vue_gyak\barta_hunor_frontend>
+PS H:\webprog\vue\vue_gyak\barta_hunor_frontend> npm install --save bootstrap
+PS H:\webprog\vue\vue_gyak\barta_hunor_frontend> npm install vue-router 
+PS H:\webprog\vue\vue_gyak\barta_hunor_frontend> npm run dev
+PS H:\webprog\vue\vue_gyak\barta_hunor_frontend> npm i axios 
