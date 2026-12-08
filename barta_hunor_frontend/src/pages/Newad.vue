@@ -2,7 +2,7 @@
 import axios from "axios"
 
 
-export default ({
+export default {
     name: 'Newad',
     data() {
         return {
@@ -38,7 +38,7 @@ export default ({
         }
     }
 
-})
+}
 </script>
 
 
@@ -49,39 +49,41 @@ export default ({
             <div class="offset-lg-3 offset-md-2 col-lg-6 col-md-8 col-12">
                 <div class="mb-3">
                     <label for="category" class="form-label">Ingatlan kategóriája</label>
-                    <select class="form-select" name="kategoriaId">
+                    <select class="form-select" v-model="ujIngatlanUrlap.kategoriaId">
                         <option value="0">Kérem válasszon</option>
-                        <option value="1">Ház</option>
-                        <option value="2">Lakás</option>
-                        <option value="3">Építési telek</option>
-                        <option value="4">Garázs</option>
-                        <option value="5">Mezőgazdasági terület</option>
-                        <option value="6">Ipari ingatlan</option>
+                        <option 
+                            v-for="kategoria in kategoriak"
+                            :key="kategoria.id"
+                            :value="kategoria.id"
+                        >
+                            {{ kategoria.megnevezes }}
+                        </option>
                     </select>
                 </div>
 
                 <div class="mb-3">
                     <label for="date" class="form-label">Hirdetés dátuma</label>
-                    <input type="date" class="form-control" name="hirdetesDatuma">
+                    <input type="date" class="form-control" v-model="ujIngatlanUrlap.hirdetesDatuma" readonly>
                 </div>
                 <div class="mb-3">
                     <label for="description" class="form-label">Ingatlan leírása</label>
-                    <textarea class="form-control" name="leiras" rows="3"></textarea>
+                    <textarea class="form-control" v-model="ujIngatlanUrlap.leiras" rows="3"></textarea>
                 </div>
                 <div class="form-check mb-3">
-                    <input class="form-check-input" type="checkbox" name="tehermentes" checked>
+                    <input class="form-check-input" type="checkbox" v-model="ujIngatlanUrlap.tehermentes">
                     <label class="form-check-label" for="creditFree">Tehermentes ingatlan</label>
                 </div>
                 <div class="mb-3">
                     <label for="pictureUrl" class="form-label">Fénykép az ingatlanról</label>
-                    <input type="url" class="form-control" name="kepUrl">
+                    <input type="url" class="form-control" v-model="ujIngatlanUrlap.kepUrl">
                 </div>
                 <div class="mb-3 text-center">
-                    <button class="btn btn-primary px-5">Küldés</button>
+                    <button class="btn btn-primary px-5" @click="mentes" >Küldés</button>
                 </div>
 
-                <div class="alert alert-danger alert-dismissible" role="alert">
-                    <strong>Hiba szövege</strong>
+
+                <div class="alert alert-danger alert-dismissible" role="alert" v-if="hibauzenet.length > 0" >
+                    <strong>{{ hibauzenet }}</strong>
                     <button type="button" class="btn-close"></button>
                 </div>
 
